@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Таймер-бар · Мясо на хоспере, коктейли, Анапа</title>
+  <meta name="description" content="Таймер-бар в Анапе, ул. Промышленная, 3. Мясо на хоспере, бургеры, пицца, коктейли. Настолки, Xbox-комнаты, банкеты. Бронь: +7 (86133) 3-99-99.">
+
+  <meta property="og:title" content="Таймер-бар · Анапа">
+  <meta property="og:description" content="Мясо на хоспере. Коктейли. Афиша, настолки, Xbox-комнаты.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- ====== Header ====== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" aria-label="Таймер-бар">
+        <img class="header__logo" src="./assets/img/logo.jpg" alt="Таймер-бар">
+      </a>
+      <nav class="header__nav" aria-label="Главное меню">
+        <a href="#menu">Меню</a>
+        <a href="#formats">Игры</a>
+        <a href="#formats">Xbox</a>
+        <a href="#formats">Банкеты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header__right">
+        <button class="theme-toggle" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====== Hero ====== -->
+    <section class="hero">
+      <img class="hero__img" src="./assets/img/hero.jpg" alt="Лаунж-зона таймер-бара с синим бархатом и обоями TIMER">
+      <div class="hero__content container">
+        <h1 class="hero__title">Таймер<br>бар</h1>
+        <p class="hero__sub">Мясо на хоспере. Коктейли. Анапа, ул. Промышленная, 3.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#booking">Забронировать стол <span class="arrow">↗</span></a>
+          <a class="btn" href="#menu">Смотреть меню <span class="arrow">↘</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Меню ====== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__kicker">меню</div>
+          <h2 class="section__title">Что готовим</h2>
+        </header>
+
+        <div class="menu">
+          <div class="menu__tabs" id="menu-tabs" role="tablist" aria-label="Категории меню"></div>
+          <div class="menu__grid" id="menu-grid" role="tabpanel"></div>
+        </div>
+
+        <p class="note">В тестовой версии показаны 4 категории из 17. Полное меню (97 блюд) появится в рабочей версии.</p>
+      </div>
+    </section>
+
+    <!-- ====== Форматы ====== -->
+    <section class="section" id="formats">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__kicker">что ещё у нас</div>
+          <h2 class="section__title">Не только еда</h2>
+        </header>
+
+        <div class="formats">
+
+          <article class="format-card">
+            <div class="format-card__icon">▌</div>
+            <h3 class="format-card__title">Настолки</h3>
+            <p class="format-card__desc">Коллекция настольных игр, вечера пятницы и турниры. Приходите компанией — научим, подскажем, подерёмся за ресурсы.</p>
+            <a class="format-card__cta" href="#booking">Забронировать стол ↗</a>
+          </article>
+
+          <article class="format-card">
+            <div class="format-card__icon">▌</div>
+            <h3 class="format-card__title">Xbox-комнаты</h3>
+            <p class="format-card__desc">Отдельные комнаты с приставкой. Друзья, дни рождения, корпоративы. Два контроллера, проектор, диван.</p>
+            <a class="format-card__cta" href="#booking">Забронировать комнату ↗</a>
+          </article>
+
+          <article class="format-card">
+            <div class="format-card__icon">▌</div>
+            <h3 class="format-card__title">Банкеты</h3>
+            <p class="format-card__desc">Аренда зала под мероприятие: дни рождения, корпоративы, свадьбы. Меню и рассадку обсудим индивидуально.</p>
+            <a class="format-card__cta" href="#booking">Заявка на банкет ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Бронь ====== -->
+    <section class="section" id="booking">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__kicker">бронь</div>
+          <h2 class="section__title">Забронировать стол</h2>
+        </header>
+
+        <p class="note">Форма бронирования появится в рабочей версии (после согласования с владелицей и подключения r_keeper).</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="tel:+78613339999">Позвонить <span class="arrow">↗</span></a>
+          <a class="btn" href="https://t.me/timerbar_anapa" rel="noopener">Telegram <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Контакты ====== -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <header class="section__head">
+          <div class="section__kicker">контакты</div>
+          <h2 class="section__title">Как нас найти</h2>
+        </header>
+
+        <div class="contacts">
+
+          <div>
+            <div class="contact-row">
+              <span class="contact-row__label">адрес</span>
+              <span class="contact-row__value">г. Анапа, ул. Промышленная, 3</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">телефон</span>
+              <span class="contact-row__value"><a href="tel:+78613339999">+7 (86133) 3-99-99</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">telegram</span>
+              <span class="contact-row__value"><a href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">время работы</span>
+              <div class="schedule">
+                Пн–Чт &nbsp; 12:00 — 00:00<br>
+                Пт–Сб &nbsp;&nbsp; 12:00 — 02:00<br>
+                Вс &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12:00 — 00:00
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-row">
+              <span class="contact-row__label">книга отзывов</span>
+              <span class="contact-row__value"><a href="https://semikden.github.io/timerbar-feedback/" rel="noopener">Оставить отзыв ↗</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">2ГИС</span>
+              <span class="contact-row__value"><a href="https://2gis.ru/anapa/firm/700000010..." rel="noopener">Открыть в 2ГИС ↗</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__label">яндекс карты</span>
+              <span class="contact-row__value"><a href="https://yandex.ru/maps/..." rel="noopener">Открыть на карте ↗</a></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 Таймер-бар</span>
+    <span>Анапа · Промышленная, 3</span>
+    <a href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa ↗</a>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
