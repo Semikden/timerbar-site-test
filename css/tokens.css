@@ -1,0 +1,114 @@
+/* ============================================================
+   ТАЙМЕР-БАР · токены дизайн-системы TABLO
+   Скопировано из _design-systems/restaurant/tokens.css.
+   Значения не изменены; имена переменных — kebab-case (см. docs/DESIGN.md:
+   --bgElev → --bg-elev, --fgMuted → --fg-muted, --accentInverse → --accent-inverse).
+   Тема: light по умолчанию, dark через [data-theme="dark"] (в проекте по умолчанию dark).
+   ============================================================ */
+
+:root {
+  /* ---- Цвет: 7 ролей ---- */
+  --bg: #FFFFFF;
+  --bg-elev: #F2F2F2;
+  --fg: #0A0A0A;
+  --fg-muted: #7A7A7A;
+  --border: #0A0A0A;
+  --accent: #D86A2F;
+  --accent-inverse: #0A0A0A;
+
+  /* ---- Форма ---- */
+  --radius: 0px;
+  --border-width: 2px;
+  --shadow: none;
+
+  /* ---- Отступы ---- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-56: 56px;
+
+  /* ---- Шрифты ---- */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ---- Типографика: desktop-значения, media queries ниже ---- */
+  --type-display-size: 132px;
+  --type-display-lh: 90%;
+  --type-display-weight: 700;
+  --type-h1-size: 56px;
+  --type-h1-lh: 100%;
+  --type-h1-weight: 700;
+  --type-h2-size: 28px;
+  --type-h2-lh: 110%;
+  --type-h2-weight: 700;
+  --type-lead-size: 18px;
+  --type-lead-lh: 150%;
+  --type-lead-weight: 400;
+  --type-body-size: 16px;
+  --type-body-lh: 160%;
+  --type-body-weight: 400;
+  --type-price-size: 18px;
+  --type-price-lh: 120%;
+  --type-price-weight: 700;
+  --type-mono-label-size: 12px;
+  --type-mono-label-lh: 140%;
+  --type-mono-label-weight: 500;
+  --type-caption-size: 11px;
+  --type-caption-lh: 130%;
+  --type-caption-weight: 400;
+
+  /* ---- Сетка ---- */
+  --grid-cols: 12;
+  --gutter: 24px;
+  --page-margin: 40px;
+  --container-max: 1440px;
+  --section-pad: 56px;
+}
+
+/* ---- Тёмная тема: бар вечером, в проектах по умолчанию ---- */
+[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --bg-elev: #1A1A1A;
+  --fg: #FFFFFF;
+  --fg-muted: #999999;
+  --border: #FFFFFF;
+  --accent: #D86A2F;
+  --accent-inverse: #FFFFFF;
+}
+
+/* ---- Планшет 768: те же роли, шкала мельче ---- */
+@media (max-width: 1023px) {
+  :root {
+    --type-display-size: 72px;
+    --type-h1-size: 40px;
+    --type-h2-size: 26px;
+    --type-lead-size: 17px;
+    --type-body-size: 16px;
+    --type-price-size: 17px;
+    --type-mono-label-size: 11px;
+    --grid-cols: 8;
+    --page-margin: 24px;
+  }
+}
+
+/* ---- Мобильный 390 ---- */
+@media (max-width: 767px) {
+  :root {
+    --type-display-size: 52px;
+    --type-display-lh: 95%;
+    --type-h1-size: 32px;
+    --type-h1-lh: 105%;
+    --type-h2-size: 22px;
+    --type-lead-size: 16px;
+    --type-body-size: 15px;
+    --type-price-size: 15px;
+    --type-mono-label-size: 11px;
+    --type-caption-size: 10px;
+    --grid-cols: 4;
+    --gutter: 16px;
+    --page-margin: 20px;
+  }
+}
