@@ -11,20 +11,39 @@
   <meta property="og:type" content="restaurant">
   <meta property="og:locale" content="ru_RU">
 
+  <link rel="icon" href="./assets/img/logo.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/styles.css">
+
+  <script>
+    // Тема до отрисовки: сохранённый выбор → системная → тёмная («бар = вечер»)
+    (function () {
+      try {
+        var t = localStorage.getItem('timerbar-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- ====== Header ====== -->
+  <a class="skip-link" href="#top">К содержанию</a>
+
+  <!-- ====== 01 · Header ====== -->
   <header class="header">
     <div class="container header__inner">
-      <a href="#top" aria-label="Таймер-бар">
-        <img class="header__logo" src="./assets/img/logo.jpg" alt="Таймер-бар">
+      <a class="header__logo-link" href="#top" aria-label="Таймер-бар — наверх">
+        <img class="header__logo" src="./assets/img/logo.jpg" alt="" width="36" height="36">
       </a>
+
       <nav class="header__nav" aria-label="Главное меню">
         <a href="#menu">Меню</a>
         <a href="#formats">Игры</a>
@@ -32,107 +51,194 @@
         <a href="#formats">Банкеты</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <div class="header__right">
-        <button class="theme-toggle" type="button" aria-label="Сменить тему">☾</button>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" aria-label="Сменить тему">
+          <span class="theme-toggle__half" aria-hidden="true"></span>
+          <span class="theme-toggle__cut" aria-hidden="true"></span>
+        </button>
+
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="burger__box" aria-hidden="true">
+            <span class="burger__line"></span>
+            <span class="burger__line"></span>
+            <span class="burger__line"></span>
+          </span>
+        </button>
       </div>
     </div>
+
+    <!-- Раскрывающаяся мобильная навигация (≤767px) -->
+    <nav class="header__mobile-nav" id="mobile-nav" aria-label="Мобильное меню" hidden>
+      <a href="#menu">Меню</a>
+      <a href="#formats">Игры</a>
+      <a href="#formats">Xbox</a>
+      <a href="#formats">Банкеты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
   </header>
 
   <main id="top">
 
-    <!-- ====== Hero ====== -->
-    <section class="hero">
+    <!-- ====== 02 · Hero ====== -->
+    <section class="hero" aria-labelledby="hero-title">
       <img class="hero__img" src="./assets/img/hero.jpg" alt="Лаунж-зона таймер-бара с синим бархатом и обоями TIMER">
       <div class="hero__content container">
-        <h1 class="hero__title">Таймер<br>бар</h1>
-        <p class="hero__sub">Мясо на хоспере. Коктейли. Анапа, ул. Промышленная, 3.</p>
+        <h1 class="hero__title" id="hero-title">Таймер<br>бар</h1>
+        <p class="hero__sub">
+          <span>МЯСО НА ХОСПЕРЕ. КОКТЕЙЛИ.</span>
+          <span>АНАПА, УЛ. ПРОМЫШЛЕННАЯ, 3.</span>
+        </p>
         <div class="hero__cta">
-          <a class="btn btn--accent" href="#booking">Забронировать стол <span class="arrow">↗</span></a>
-          <a class="btn" href="#menu">Смотреть меню <span class="arrow">↘</span></a>
+          <a class="btn btn--accent" href="#booking">Забронировать стол ↗</a>
+          <a class="btn" href="#menu">Смотреть меню ↘</a>
         </div>
       </div>
     </section>
 
-    <!-- ====== Меню ====== -->
-    <section class="section" id="menu">
+    <!-- ====== 03 · Menu ====== -->
+    <section class="section" id="menu" aria-labelledby="menu-title">
       <div class="container">
         <header class="section__head">
-          <div class="section__kicker">меню</div>
-          <h2 class="section__title">Что готовим</h2>
+          <p class="section__kicker">01 · меню</p>
+          <h2 class="section__title" id="menu-title">Что готовим</h2>
         </header>
 
-        <div class="menu">
-          <div class="menu__tabs" id="menu-tabs" role="tablist" aria-label="Категории меню"></div>
-          <div class="menu__grid" id="menu-grid" role="tabpanel"></div>
-        </div>
+        <div class="tabs" id="menu-tabs" role="tablist" aria-label="Категории меню"></div>
+        <div class="menu__grid" id="menu-grid" role="tabpanel" tabindex="0"></div>
 
-        <p class="note">В тестовой версии показаны 4 категории из 17. Полное меню (97 блюд) появится в рабочей версии.</p>
+        <div class="is-todo menu__note">
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: полное меню — в menu.json 16 категорий, заполнены 4. В тестовой вёрстке сайта написано «4 категории из 17 / 97 блюд». Нужны позиции остальных 12 категорий и подтверждение цифр.]</p>
+        </div>
       </div>
     </section>
 
-    <!-- ====== Форматы ====== -->
-    <section class="section" id="formats">
+    <!-- ====== 04 · Formats ====== -->
+    <section class="section" id="formats" aria-labelledby="formats-title">
       <div class="container">
         <header class="section__head">
-          <div class="section__kicker">что ещё у нас</div>
-          <h2 class="section__title">Не только еда</h2>
+          <p class="section__kicker">02 · что ещё у нас</p>
+          <h2 class="section__title" id="formats-title">Не только еда</h2>
         </header>
 
         <div class="formats">
-
           <article class="format-card">
-            <div class="format-card__icon">▌</div>
-            <h3 class="format-card__title">Настолки</h3>
+            <span class="format-card__tick" aria-hidden="true"></span>
+            <h3 class="format-card__title">НАСТОЛКИ</h3>
             <p class="format-card__desc">Коллекция настольных игр, вечера пятницы и турниры. Приходите компанией — научим, подскажем, подерёмся за ресурсы.</p>
             <a class="format-card__cta" href="#booking">Забронировать стол ↗</a>
           </article>
 
           <article class="format-card">
-            <div class="format-card__icon">▌</div>
-            <h3 class="format-card__title">Xbox-комнаты</h3>
+            <span class="format-card__tick" aria-hidden="true"></span>
+            <h3 class="format-card__title">XBOX-КОМНАТЫ</h3>
             <p class="format-card__desc">Отдельные комнаты с приставкой. Друзья, дни рождения, корпоративы. Два контроллера, проектор, диван.</p>
             <a class="format-card__cta" href="#booking">Забронировать комнату ↗</a>
           </article>
 
           <article class="format-card">
-            <div class="format-card__icon">▌</div>
-            <h3 class="format-card__title">Банкеты</h3>
+            <span class="format-card__tick" aria-hidden="true"></span>
+            <h3 class="format-card__title">БАНКЕТЫ</h3>
             <p class="format-card__desc">Аренда зала под мероприятие: дни рождения, корпоративы, свадьбы. Меню и рассадку обсудим индивидуально.</p>
             <a class="format-card__cta" href="#booking">Заявка на банкет ↗</a>
           </article>
+        </div>
 
+        <div class="is-todo formats__notes">
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: все три формата описаны только текстом тестовой вёрстки — подтвердить, что Настолки / Xbox-комнаты / Банкеты работают как описано, и уточнить оснащение комнат (два контроллера, проектор, диван).]</p>
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: цены и условия банкетов — минимальный чек, депозит, своя еда/алкоголь, максимальное число гостей.]</p>
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: цена аренды Xbox-комнаты и правила (по часам? депозит? ограничение по возрасту?).]</p>
         </div>
       </div>
     </section>
 
-    <!-- ====== Бронь ====== -->
-    <section class="section" id="booking">
+    <!-- ====== 05 · Booking ====== -->
+    <section class="section" id="booking" aria-labelledby="booking-title">
       <div class="container">
         <header class="section__head">
-          <div class="section__kicker">бронь</div>
-          <h2 class="section__title">Забронировать стол</h2>
+          <p class="section__kicker">03 · бронь</p>
+          <h2 class="section__title" id="booking-title">Забронировать стол</h2>
         </header>
 
-        <p class="note">Форма бронирования появится в рабочей версии (после согласования с владелицей и подключения r_keeper).</p>
+        <div class="booking">
+          <!-- Форма-каркас: реальной отправки нет (api/contact.php, CSRF и r_keeper отложены).
+               onsubmit="return false" — страховка, чтобы данные не ушли в URL даже без JS. -->
+          <form class="booking-form" id="booking-form" novalidate onsubmit="return false">
+            <div class="form-row">
+              <div class="field">
+                <label class="field__label" for="bf-name">Имя</label>
+                <input class="field__input" id="bf-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+              </div>
+            </div>
 
-        <div class="hero__cta">
-          <a class="btn btn--accent" href="tel:+78613339999">Позвонить <span class="arrow">↗</span></a>
-          <a class="btn" href="https://t.me/timerbar_anapa" rel="noopener">Telegram <span class="arrow">↗</span></a>
+            <div class="form-row">
+              <div class="field" id="bf-phone-field">
+                <label class="field__label" for="bf-phone">Телефон</label>
+                <input class="field__input" id="bf-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__" autocomplete="tel" aria-describedby="bf-phone-error">
+              </div>
+              <p class="field__error" id="bf-phone-error" hidden>Укажите номер телефона</p>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label class="field__label" for="bf-date">Дата</label>
+                <input class="field__input" id="bf-date" name="date" type="text" inputmode="numeric" placeholder="дд.мм.гггг" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label class="field__label" for="bf-guests">Гостей</label>
+                <input class="field__input" id="bf-guests" name="guests" type="text" inputmode="numeric" placeholder="Сколько вас" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label class="field__label" for="bf-comment">Комментарий</label>
+                <input class="field__input" id="bf-comment" name="comment" type="text" placeholder="Стол у окна, повод, пожелания" autocomplete="off">
+              </div>
+            </div>
+
+            <button class="btn btn--accent booking-form__submit" type="submit">Отправить заявку</button>
+
+            <p class="is-todo booking-form__consent">[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: формулировка согласия на обработку персональных данных.]</p>
+
+            <p class="booking-form__status" id="booking-status" role="status" aria-live="polite">Отправка заявки временно недоступна: форма не отправляет данные. Позвоните +7 (86133) 3-99-99 или напишите в Telegram @timerbar_anapa.</p>
+          </form>
+
+          <aside class="booking__side">
+            <div class="booking__fallback">
+              <p class="booking__label">Или сразу</p>
+              <a class="booking__phone" href="tel:+78613339999">+7 (86133) 3-99-99</a>
+              <a class="booking__telegram" href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa</a>
+
+              <p class="booking__label booking__label--hours">время работы</p>
+              <div class="schedule schedule--side">
+                <div class="schedule__row"><span class="schedule__days">Пн–Чт</span><span class="schedule__time">12:00 — 00:00</span></div>
+                <div class="schedule__row"><span class="schedule__days">Пт–Сб</span><span class="schedule__time">12:00 — 02:00</span></div>
+                <div class="schedule__row"><span class="schedule__days">Вс</span><span class="schedule__time">12:00 — 00:00</span></div>
+              </div>
+            </div>
+
+            <div class="is-todo booking__note">
+              <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: куда должна уходить заявка — звонок, Telegram, почта или r_keeper; нужна ли предоплата и за какое время её вносят.]</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ====== Контакты ====== -->
-    <section class="section" id="contacts">
+    <!-- ====== 06 · Contacts ====== -->
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
       <div class="container">
         <header class="section__head">
-          <div class="section__kicker">контакты</div>
-          <h2 class="section__title">Как нас найти</h2>
+          <p class="section__kicker">04 · контакты</p>
+          <h2 class="section__title" id="contacts-title">Как нас найти</h2>
         </header>
 
         <div class="contacts">
-
-          <div>
+          <div class="contacts__col">
             <div class="contact-row">
               <span class="contact-row__label">адрес</span>
               <span class="contact-row__value">г. Анапа, ул. Промышленная, 3</span>
@@ -145,41 +251,56 @@
               <span class="contact-row__label">telegram</span>
               <span class="contact-row__value"><a href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa</a></span>
             </div>
-            <div class="contact-row">
+
+            <div class="contacts__hours">
               <span class="contact-row__label">время работы</span>
               <div class="schedule">
-                Пн–Чт &nbsp; 12:00 — 00:00<br>
-                Пт–Сб &nbsp;&nbsp; 12:00 — 02:00<br>
-                Вс &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 12:00 — 00:00
+                <div class="schedule__row"><span class="schedule__days">Пн–Чт</span><span class="schedule__time">12:00 — 00:00</span></div>
+                <div class="schedule__row"><span class="schedule__days">Пт–Сб</span><span class="schedule__time">12:00 — 02:00</span></div>
+                <div class="schedule__row"><span class="schedule__days">Вс</span><span class="schedule__time">12:00 — 00:00</span></div>
               </div>
             </div>
           </div>
 
-          <div>
+          <div class="contacts__col">
             <div class="contact-row">
               <span class="contact-row__label">книга отзывов</span>
               <span class="contact-row__value"><a href="https://semikden.github.io/timerbar-feedback/" rel="noopener">Оставить отзыв ↗</a></span>
             </div>
             <div class="contact-row">
               <span class="contact-row__label">2ГИС</span>
-              <span class="contact-row__value"><a href="https://2gis.ru/anapa/firm/700000010..." rel="noopener">Открыть в 2ГИС ↗</a></span>
+              <span class="contact-row__value contact-row__value--todo"><span class="is-todo">[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: полная ссылка на карточку — в вёрстке обрезана до 2gis.ru/anapa/firm/700000010…]</span></span>
             </div>
             <div class="contact-row">
               <span class="contact-row__label">яндекс карты</span>
-              <span class="contact-row__value"><a href="https://yandex.ru/maps/..." rel="noopener">Открыть на карте ↗</a></span>
+              <span class="contact-row__value contact-row__value--todo"><span class="is-todo">[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: полная ссылка — в вёрстке заглушка yandex.ru/maps/…]</span></span>
             </div>
           </div>
+        </div>
 
+        <div class="is-todo contacts__note">
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: режим работы — взяли из тестовой вёрстки, нужно подтверждение (особенно воскресенье и праздники).]</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="container footer">
-    <span>© 2026 Таймер-бар</span>
-    <span>Анапа · Промышленная, 3</span>
-    <a href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa ↗</a>
+  <!-- ====== 07 · Footer ====== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <p class="footer__line">© 2026 Таймер-бар</p>
+        <p class="footer__line">Анапа · Промышленная, 3</p>
+        <div class="is-todo footer__note">
+          <p>[УТОЧНИТЬ У ВЛАДЕЛЬЦЫ: год в копирайте — в тестовой вёрстке стоит 2026; подтвердить, что это год запуска, и legal-имя ИП/ООО для футера не нужно.]</p>
+        </div>
+      </div>
+      <div class="footer__right">
+        <a href="https://t.me/timerbar_anapa" rel="noopener">@timerbar_anapa ↗</a>
+        <a href="https://semikden.github.io/timerbar-feedback/" rel="noopener">Книга отзывов ↗</a>
+      </div>
+    </div>
   </footer>
 
   <script src="./js/main.js"></script>
